@@ -12,8 +12,7 @@
 
 Для начала, я хочу показать, как сделать простейший  пример зажигающий один светодиод.  Первое что нужно это каким-то образом получить скрипт uccm.cmd. Наиболее простой вариант скачать его с гитхаба в виде зип архива.  https://github.com/sudachen/uccm/blob/master/uccm100-dist.zip
 
-Далее в дело вступает автоматика. Однако потребуется установленный JRE 8 (Java Runtime).
-В пустую папку кладётся uccm.cmd и запускается в ней
+В пустую ещё папку нового проекта кладётся uccm.cmd. Далее в дело вступает автоматика, однако потребуется установленный JRE 8 (Java Runtime).
 
 `uccm -b pca10028 -y -n --edit`
 
@@ -23,7 +22,13 @@
 
 Последний параметр говорит запустить редактор кода.
 
-Если девкит не подключен к компьютеру, сейчас самое время его подключить и, если это первое его подключение, подождать пока операционная система его распознает. Теперь можно нажать в редакторе кнопку запустить. Это запустит компиляцию проекта и загрузку построенной прошивки на девкит.
+Если девкит не подключен к компьютеру, сейчас самое время его подключить и, если это первое его подключение, подождать пока операционная система его распознает. 
+
+Чипы от Nordic не просто микроконтроллеры ARM C-M, они имеют встроенный радиоканал с поддержкой BLE. Для работы с BLE используется специальная прошивка от вендора. Эта прошивка (софтдевайс) располагается в начале памяти чипа, и потому если проект сконфигурирован с поддержкой BLE, а так оно по умолчанию и есть, эта прошивка должна быть залита на чип до загрузки кода самого проекта. Параметры софтдевайса определяют размещение памяти в проекте, поэтому чип надо прошивать именно той версией софтдевайса, с которым сконфигурирован проект. Сделать это требуется один раз и довольно просто.
+
+`uccm --program--softdevice`
+
+Теперь можно нажать в редакторе кнопку запустить. Это запустит компиляцию проекта и загрузку построенной прошивки на девкит.
 
 <img src="https://lh3.googleusercontent.com/lpjT-DkzaTImGOrhqjniNyh0Soih-U6BMSZtCMibJOHwe3J8K8Wr6Rj0AU72KOnII01BAUD3PBcMO6620fck5YQsIBnjvdNqB-CDIH3hFkfMqUgDCz6WQGGOuskaDsmJ6DQm3hoLrYxE7jNIgEAQZc4wrweiRACeowgK7CIzbj8I6S_lpdm6kYVDmGsysMNprdlnEzLZbT7xOtU-ek_MgPl8dyfasC9TU84CFpSKpLYcsWu-u07JMn5yMCb21SWcTVu2HdTAOxYspImD4rvXg9P0ZkaYiJSzdgN9Icd8_8XHEtMY3W3x78lef6_HQc5CuSgUE8oimN9upZ71XrWpc-XMYuE9YRna5Pc4RxnvfJeEqJHi0SEPfqzGc6Npl7tPSmcMZwMinhORmmR9N0aetGOdtNx8vtfT3b4bWH52PxfszXljHlXmpuzCoAaxwq78M0iDFlJbWUDHoYX1C4T6MI9sP0KRwL4JOfvS8oUh3gtHmztZr3lWFjcd28RAxx0RHrTfO8zqN8ItTAS47xLPBPelMUGBimrtmiioFlpBCq3IE0zocHCTGo0R-mqnfgvoORYHdJCm80jX1Hx1XPcV8XIQaA4xqwG-Dz39v-mcXZG0UFmW9auF-Bt8d_xuwN0lKJTvNwFpr7QMofQJlxrCH7AHClgKKSiKQSTH_LzMeg=w1216-h886-no" alt="image"/>
 
